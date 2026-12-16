@@ -1,0 +1,231 @@
+/* ==========================================================================
+   QuizFlow Design Tokens & Reset
+   Light (default) and Dark ([data-theme="dark"]) themes
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F1F5F9;
+  --bg-surface-hover: #E2E8F0;
+  --bg-header: rgba(255, 255, 255, 0.92);
+
+  /* Borders */
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Text Hierarchy */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Brand & Accents */
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --primary-soft: #EEF2FF;
+  --primary-text: #3730A3;
+
+  --dev-accent: #7C3AED;
+  --dev-accent-hover: #6D28D9;
+  --dev-accent-soft: #F3E8FF;
+  --dev-accent-text: #5B21B6;
+
+  --success: #059669;
+  --success-hover: #047857;
+  --success-soft: #ECFDF5;
+  --success-text: #065F46;
+
+  --warning: #D97706;
+  --warning-soft: #FFFBEB;
+  --warning-text: #92400E;
+
+  --danger: #DC2626;
+  --danger-hover: #B91C1C;
+  --danger-soft: #FEF2F2;
+  --danger-text: #991B1B;
+
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.1), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 18px 36px -8px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+
+  /* Layout & Layers */
+  --header-height: 58px;
+  --topbar-height: 58px;
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 76px;
+  --container-max: 1200px;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-sidebar: 45;
+  --z-dropdown: 55;
+  --z-modal: 70;
+  --z-toast: 90;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0B1120;
+  --bg-surface: #111827;
+  --bg-surface-subtle: #1E293B;
+  --bg-surface-hover: #334155;
+  --bg-header: rgba(17, 24, 39, 0.92);
+
+  --border-color: #273549;
+  --border-strong: #3B4E6B;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  --primary: #6366F1;
+  --primary-hover: #818CF8;
+  --primary-soft: rgba(99, 102, 241, 0.16);
+  --primary-text: #C7D2FE;
+
+  --dev-accent: #8B5CF6;
+  --dev-accent-hover: #A78BFA;
+  --dev-accent-soft: rgba(139, 92, 246, 0.18);
+  --dev-accent-text: #DDD6FE;
+
+  --success: #10B981;
+  --success-hover: #34D399;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --success-text: #A7F3D0;
+
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --warning-text: #FDE68A;
+
+  --danger: #EF4444;
+  --danger-hover: #F87171;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-text: #FECACA;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.55;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+  color: var(--primary-text);
+}
