@@ -22,8 +22,11 @@
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  background: var(--bg-surface);
+  background: var(--bg-sidebar);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border-right: 1px solid var(--border-color);
+  box-shadow: 4px 0 24px -8px rgba(30, 41, 99, 0.10), var(--glass-highlight);
   display: flex;
   flex-direction: column;
   z-index: var(--z-sidebar);
@@ -114,9 +117,7 @@
 
 .app-shell.auth-gate-mode .app-workspace {
   margin-left: 0 !important;
-  background: radial-gradient(circle at top right, var(--primary-soft), transparent 45%),
-              radial-gradient(circle at bottom left, var(--dev-accent-soft), transparent 45%),
-              var(--bg-page);
+  background: transparent;
 }
 
 .app-shell.auth-gate-mode .app-main {
@@ -129,8 +130,9 @@
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 42;
 }
 
@@ -141,9 +143,10 @@
   z-index: var(--z-header);
   height: var(--topbar-height);
   background: var(--bg-header);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px -6px rgba(30, 41, 99, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .topbar-inner {
@@ -227,15 +230,17 @@
   padding: 0 12px 0 36px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-color);
-  background: var(--bg-surface-subtle);
+  background: var(--bg-input);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
   font-size: 0.875rem;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .header-search input:focus {
   outline: none;
   border-color: var(--primary);
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
+  box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 .header-search-icon {
@@ -250,7 +255,10 @@
 
 /* Preview Banner for Developer inspecting Regular User view */
 .preview-banner {
-  background: linear-gradient(90deg, var(--dev-accent), var(--primary));
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.84), rgba(79, 70, 229, 0.84));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
   padding: 9px 0;
   font-size: 0.875rem;
@@ -349,7 +357,10 @@
 /* Site Footer */
 .site-footer {
   border-top: 1px solid var(--border-color);
-  background: var(--bg-surface);
+  background: var(--bg-header);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   padding: 28px 0 22px;
   margin-top: auto;
 }

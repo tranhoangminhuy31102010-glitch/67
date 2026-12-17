@@ -40,49 +40,56 @@
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), #6366F1);
   color: var(--text-inverse);
+  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+  box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .btn-dev {
-  background: var(--dev-accent);
+  background: linear-gradient(135deg, var(--dev-accent), #9333EA);
   color: var(--text-inverse);
+  box-shadow: 0 6px 16px -4px rgba(124, 58, 237, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-dev:hover:not(:disabled) {
-  background: var(--dev-accent-hover);
+  background: linear-gradient(135deg, var(--dev-accent-hover), var(--dev-accent));
+  box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .btn-success {
-  background: var(--success);
+  background: linear-gradient(135deg, var(--success), #10B981);
   color: var(--text-inverse);
+  box-shadow: 0 6px 16px -4px rgba(5, 150, 105, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-success:hover:not(:disabled) {
-  background: var(--success-hover);
+  background: linear-gradient(135deg, var(--success-hover), var(--success));
 }
 
 .btn-danger {
-  background: var(--danger);
+  background: linear-gradient(135deg, var(--danger), #EF4444);
   color: var(--text-inverse);
+  box-shadow: 0 6px 16px -4px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: var(--danger-hover);
+  background: linear-gradient(135deg, var(--danger-hover), var(--danger));
 }
 
 .btn-secondary {
-  background: var(--bg-surface);
+  background: var(--bg-surface-subtle);
   border-color: var(--border-color);
   color: var(--text-primary);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--bg-surface-subtle);
+  background: var(--bg-surface-hover);
   border-color: var(--border-strong);
 }
 
@@ -112,7 +119,8 @@
   padding: 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  background: var(--bg-surface);
+  background: var(--bg-surface-subtle);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.30);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
@@ -122,13 +130,14 @@
 }
 
 .icon-btn:hover {
-  background: var(--bg-surface-subtle);
+  background: var(--bg-surface-hover);
   color: var(--text-primary);
 }
 
 .icon-btn-ghost {
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
 }
 
 /* Badges & Pills */
@@ -183,9 +192,11 @@
 /* Cards */
 .card {
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
   padding: 20px;
 }
 
@@ -194,13 +205,14 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .quiz-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  background: var(--bg-surface-hover);
+  box-shadow: var(--shadow-md), var(--glass-highlight);
+  border-color: rgba(99, 102, 241, 0.42);
 }
 
 .quiz-card-top {
@@ -262,8 +274,11 @@
 /* Stat / KPI Cards */
 .stat-card {
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -290,7 +305,10 @@
 
 /* Hero Banner (Home) */
 .hero-card {
-  background: linear-gradient(135deg, var(--primary) 0%, #6366F1 55%, var(--dev-accent) 100%);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.88) 0%, rgba(99, 102, 241, 0.84) 55%, rgba(124, 58, 237, 0.88) 100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   color: #FFFFFF;
   border-radius: var(--radius-xl);
   padding: 26px 28px;
@@ -300,14 +318,14 @@
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .hero-card.user-welcome {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
   padding: 20px 24px;
 }
 
@@ -355,8 +373,11 @@
 /* Filter Bar & Category Chips */
 .filter-bar {
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
   padding: 14px 16px;
   margin-bottom: 22px;
   display: flex;
@@ -437,17 +458,29 @@
   width: 100%;
   padding: 9px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
   color: var(--text-primary);
   font-size: 0.92rem;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .form-control:focus {
   outline: none;
   border-color: var(--primary);
+  background: var(--bg-surface-elevated);
   box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+select.form-control option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+[data-theme="dark"] select.form-control option {
+  background-color: #0F172A;
+  color: #F8FAFC;
 }
 
 textarea.form-control {
@@ -557,10 +590,12 @@ textarea.form-control {
   right: 0;
   top: calc(100% + 8px);
   min-width: 245px;
-  background: var(--bg-surface);
+  background: var(--bg-surface-popover);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), var(--glass-highlight);
   padding: 8px;
   z-index: var(--z-dropdown);
 }
@@ -782,7 +817,8 @@ textarea.form-control {
   padding: 13px 15px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border-color);
-  background: var(--bg-surface);
+  background: var(--bg-surface-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
   text-align: left;
   transition: all var(--transition-fast);
   touch-action: manipulation;
@@ -792,7 +828,7 @@ textarea.form-control {
 @media (hover: hover) and (pointer: fine) {
   .option-btn:hover:not(:disabled) {
     border-color: var(--primary);
-    background: var(--bg-surface-subtle);
+    background: var(--bg-surface-hover);
   }
 }
 
@@ -803,16 +839,19 @@ textarea.form-control {
 .option-btn.selected {
   border-color: var(--primary);
   background: var(--primary-soft);
+  box-shadow: 0 4px 14px -2px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .option-btn.correct {
   border-color: var(--success);
   background: var(--success-soft);
+  box-shadow: 0 4px 14px -2px rgba(5, 150, 105, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .option-btn.wrong {
   border-color: var(--danger);
   background: var(--danger-soft);
+  box-shadow: 0 4px 14px -2px rgba(220, 38, 38, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .option-letter {
@@ -1049,6 +1088,9 @@ textarea.form-control {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
 }
 
 .data-table {
@@ -1088,6 +1130,9 @@ textarea.form-control {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
   padding: 18px 20px;
 }
 
@@ -1132,10 +1177,12 @@ textarea.form-control {
   position: sticky;
   bottom: 14px;
   z-index: var(--z-sticky);
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), var(--glass-highlight);
   padding: 14px 18px;
   display: flex;
   align-items: center;
@@ -1176,8 +1223,9 @@ textarea.form-control {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(3px);
+  background: rgba(15, 23, 42, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1188,10 +1236,12 @@ textarea.form-control {
   width: 100%;
   max-width: 540px;
   max-height: 90vh;
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), var(--glass-highlight);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1296,11 +1346,13 @@ textarea.form-control {
 
 .toast-item {
   pointer-events: auto;
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border: 1px solid var(--border-color);
   border-left: 4px solid var(--primary);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), var(--glass-highlight);
   padding: 12px 14px;
   display: flex;
   align-items: center;
@@ -1324,8 +1376,11 @@ textarea.form-control {
   text-align: center;
   padding: 46px 20px;
   background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-xl);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
 }
 
 .empty-state-icon {
@@ -1491,7 +1546,7 @@ textarea.form-control {
   padding: 12px;
   border-top: 1px solid var(--border-color);
   flex-shrink: 0;
-  background: var(--bg-surface);
+  background: transparent;
 }
 
 .sidebar-user-card {
@@ -1537,10 +1592,12 @@ textarea.form-control {
   left: 12px;
   right: 12px;
   min-width: 230px;
-  background: var(--bg-surface);
+  background: var(--bg-surface-popover);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), var(--glass-highlight);
   padding: 8px;
   z-index: var(--z-dropdown);
 }
@@ -1558,12 +1615,14 @@ textarea.form-control {
   position: sticky;
   top: 10px;
   z-index: var(--z-sticky);
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 12px 16px;
   margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--glass-card-shadow), var(--glass-highlight);
 }
 
 .player-toolbar-actions {
@@ -1628,8 +1687,11 @@ textarea.form-control {
   padding: 10px 14px;
   margin-bottom: 14px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface-subtle);
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
+  box-shadow: var(--glass-highlight);
   font-size: 0.85rem;
 }
 
@@ -1967,12 +2029,15 @@ textarea.form-control {
     bottom: 0;
     top: auto;
     z-index: calc(var(--z-modal) - 2);
+    background: var(--bg-surface-elevated);
+    backdrop-filter: var(--glass-blur-strong);
+    -webkit-backdrop-filter: var(--glass-blur-strong);
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     max-height: 78vh;
     display: flex;
     flex-direction: column;
     padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), var(--glass-highlight);
     transform: translateY(105%);
     transition: transform var(--transition-base);
     visibility: hidden;
@@ -2003,11 +2068,11 @@ textarea.form-control {
     right: 0;
     bottom: 0;
     z-index: var(--z-header);
-    background: var(--bg-header);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--bg-surface-elevated);
+    backdrop-filter: var(--glass-blur-strong);
+    -webkit-backdrop-filter: var(--glass-blur-strong);
     border-top: 1px solid var(--border-color);
-    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12), var(--glass-highlight);
     padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
     display: flex;
     align-items: center;
@@ -2254,8 +2319,11 @@ textarea.form-control {
    ========================================================================== */
 .auth-portal-card {
   position: relative;
-  padding: 28px 26px;
-  box-shadow: var(--shadow-lg);
+  padding: 30px 28px;
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  box-shadow: var(--shadow-lg), var(--glass-highlight);
 }
 
 .auth-theme-float {
