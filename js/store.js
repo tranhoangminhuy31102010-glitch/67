@@ -778,13 +778,16 @@
       throw new Error('Chưa cấu hình Supabase.');
     }
     var endpoint = normalizeSbUrl(cfg.url) + '/rest/v1/rpc/' + encodeURIComponent(fnName);
+    var headers = {
+      'Content-Type': 'application/json',
+      'apikey': cfg.anonKey
+    };
+    if (cfg.anonKey.indexOf('eyJ') === 0) {
+      headers['Authorization'] = 'Bearer ' + cfg.anonKey;
+    }
     var res = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': cfg.anonKey,
-        'Authorization': 'Bearer ' + cfg.anonKey
-      },
+      headers: headers,
       body: JSON.stringify(params || {})
     });
     var data = await res.json().catch(function () { return {}; });
@@ -811,13 +814,16 @@
       throw new Error('Vui lòng nhập đầy đủ Project URL và Anon Key.');
     }
     var endpoint = cleanUrl + '/rest/v1/rpc/qf_get_state';
+    var headers = {
+      'Content-Type': 'application/json',
+      'apikey': cleanKey
+    };
+    if (cleanKey.indexOf('eyJ') === 0) {
+      headers['Authorization'] = 'Bearer ' + cleanKey;
+    }
     var res = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': cleanKey,
-        'Authorization': 'Bearer ' + cleanKey
-      },
+      headers: headers,
       body: JSON.stringify({ p_token: '' })
     });
     if (res.status === 401 || res.status === 403) {
