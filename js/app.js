@@ -762,7 +762,10 @@
       }
       if (ev.type === 'sync') {
         renderShell();
-        if (ev.newQuizzes && ev.newQuizzes.length > 0) {
+        var currentUser = QF.auth.getCurrentUser();
+        var isDev = Boolean(currentUser && currentUser.role === 'developer');
+
+        if (!isDev && ev.newQuizzes && ev.newQuizzes.length > 0) {
           var latest = ev.newQuizzes[0];
           toast('Developer vừa đăng bài mới: "' + latest.title + '"!', 'success', {
             label: 'Làm ngay',
@@ -771,9 +774,41 @@
             }
           });
         }
-        if (activeRoutePath === '/home') {
-          var mainEl = document.getElementById('app-main');
-          if (mainEl) QF.userViews.renderHomeView(mainEl);
+
+        if (isDev) {
+          if (ev.newUsers && ev.newUsers.length > 0) {
+            var latestUser = ev.newUsers[0];
+            if (!currentUser || latestUser.id !== currentUser.id) {
+              toast('Học viên mới đăng ký: ' + latestUser.displayName + ' (@' + latestUser.username + ')', 'info');
+            }
+          }
+          if (ev.newAttempts && ev.newAttempts.length > 0) {
+            var latestAtt = ev.newAttempts[0];
+            if (!currentUser || latestAtt.userId !== currentUser.id) {
+              toast(latestAtt.userName + ' vừa nộp bài "' + latestAtt.quizTitle + '" (' + latestAtt.scorePercent + '%)', 'success');
+            }
+          }
+        }
+
+        var modalRootEl = document.getElementById('modal-root');
+        var modalOpen = Boolean(modalRootEl && !modalRootEl.classList.contains('hidden'));
+        var mainEl = document.getElementById('app-main');
+        var activeEl = document.activeElement;
+        var isTypingInMain = Boolean(
+          mainEl && activeEl && mainEl.contains(activeEl) &&
+          (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')
+        );
+
+        if (mainEl && !modalOpen && !isTypingInMain) {
+          if (activeRoutePath === '/home') {
+            QF.userViews.renderHomeView(mainEl);
+          } else if (activeRoutePath === '/history') {
+            QF.userViews.renderHistoryView(mainEl);
+          } else if (activeRoutePath === '/dev/analytics') {
+            QF.devViews.renderDevAnalytics(mainEl);
+          } else if (activeRoutePath === '/dev') {
+            QF.devViews.renderDevDashboard(mainEl);
+          }
         }
       }
     });

@@ -211,8 +211,8 @@
       '        <option value="questions_desc" ' + (homeFilter.sort === 'questions_desc' ? 'selected' : '') + '>Nhiều câu hỏi nhất</option>' +
       '        <option value="title_asc" ' + (homeFilter.sort === 'title_asc' ? 'selected' : '') + '>Tên A → Z</option>' +
       '      </select>' +
-             (S.isGitHubConfigured()
-               ? '<button type="button" id="home-sync-gh-btn" class="btn btn-secondary btn-sm" title="Kiểm tra bài ôn tập mới từ GitHub">' + U.icons.refresh + ' Cập nhật đề</button>'
+             (S.getMode() === 'supabase' || S.isGitHubConfigured()
+               ? '<button type="button" id="home-sync-gh-btn" class="btn btn-secondary btn-sm" title="Kiểm tra bài ôn tập mới nhất">' + U.icons.refresh + ' Cập nhật đề</button>'
                : '') +
       '    </div>' +
       '    <div class="category-pills" id="home-cat-pills">' +
@@ -325,15 +325,21 @@
       syncGhBtn.addEventListener('click', async function () {
         syncGhBtn.disabled = true;
         try {
-          var res = await S.pullFromGitHub({ silent: false, force: true });
-          if (res.skipped) {
-            QF.ui.toast('Chưa có bài mới trên GitHub.', 'info');
-          } else {
-            QF.ui.toast('Đã cập nhật ' + (res.count || 0) + ' bài ôn tập mới nhất từ GitHub!', 'success');
+          if (S.getMode() === 'supabase') {
+            await S.syncFromSupabase(false);
+            QF.ui.toast('Đã đồng bộ bài ôn tập mới nhất từ Supabase!', 'success');
             renderHomeView(container);
+          } else {
+            var res = await S.pullFromGitHub({ silent: false, force: true });
+            if (res.skipped) {
+              QF.ui.toast('Chưa có bài mới trên GitHub.', 'info');
+            } else {
+              QF.ui.toast('Đã cập nhật ' + (res.count || 0) + ' bài ôn tập mới nhất từ GitHub!', 'success');
+              renderHomeView(container);
+            }
           }
         } catch (err) {
-          QF.ui.toast(err.message || 'Không thể đồng bộ từ GitHub.', 'error');
+          QF.ui.toast(err.message || 'Không thể đồng bộ dữ liệu mới.', 'error');
         } finally {
           syncGhBtn.disabled = false;
         }

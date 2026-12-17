@@ -1603,15 +1603,33 @@
       });
     }
 
+    var modeNow = S.getMode();
+    var isCloudSync = modeNow === 'supabase' || modeNow === 'server';
+
     container.innerHTML =
       '<div class="container">' +
       renderDevSubnav('analytics') +
+      (!isCloudSync
+        ? '<div class="card" style="margin-bottom:18px; border-color:var(--warning); background:var(--warning-soft); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">' +
+          '  <div style="font-size:0.9rem; color:var(--warning-text);">' +
+          '    <strong>Đang ở chế độ Local Storage (chỉ máy này):</strong> Bạn chưa kết nối Supabase nên chưa thấy tài khoản và bài nộp của học viên từ máy khác.' +
+          '  </div>' +
+          '  <button type="button" id="dev-analytics-sb-btn" class="btn btn-dev btn-sm">' + U.icons.shield + ' Kết nối Supabase</button>' +
+          '</div>'
+        : '') +
       '  <div class="page-header">' +
       '    <div>' +
       '      <h1 class="page-title">Thống kê học tập & Quản lý tài khoản</h1>' +
-      '      <p class="page-subtitle">Theo dõi hiệu quả các bài ôn tập và phân quyền tài khoản Developer / Học viên</p>' +
+      '      <p class="page-subtitle">Theo dõi hiệu quả các bài ôn tập và phân quyền tài khoản Developer / Học viên' +
+               (modeNow === 'supabase' ? ' • <span class="badge badge-success">Supabase Cloud (Đồng bộ mỗi 8s)</span>' : '') +
+      '      </p>' +
       '    </div>' +
-      '    <button type="button" id="dev-add-user-btn" class="btn btn-dev">' + U.icons.plus + ' Tạo tài khoản mới</button>' +
+      '    <div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+             (modeNow === 'supabase'
+               ? '<button type="button" id="dev-analytics-refresh-btn" class="btn btn-secondary">' + U.icons.refresh + ' Làm mới dữ liệu</button>'
+               : '') +
+      '      <button type="button" id="dev-add-user-btn" class="btn btn-dev">' + U.icons.plus + ' Tạo tài khoản mới</button>' +
+      '    </div>' +
       '  </div>' +
       '  <div class="two-col-grid" style="margin-bottom:24px;">' +
       '    <section class="card">' +
@@ -1632,11 +1650,11 @@
                  }).join('')) +
       '    </section>' +
       '    <section class="card">' +
-      '      <h3 style="margin-bottom:14px;">Bài nộp gần đây của Học viên</h3>' +
+      '      <h3 style="margin-bottom:14px;">Bài nộp gần đây của Học viên (' + allAttempts.length + ')</h3>' +
              (allAttempts.length === 0
                ? '<p class="text-muted">Chưa có học viên nào nộp bài.</p>'
-               : '<div style="display:flex; flex-direction:column; gap:10px;">' +
-                 allAttempts.slice(0, 6).map(function (a) {
+               : '<div style="display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto; padding-right:4px;">' +
+                 allAttempts.slice(0, 20).map(function (a) {
                    return (
                      '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid var(--border-color); border-radius:var(--radius-md);">' +
                      '  <div style="min-width:0;">' +
@@ -1687,6 +1705,31 @@
       '</div>';
 
     bindDevSubnavEvents(container);
+
+    var sbAnalyticsBtn = container.querySelector('#dev-analytics-sb-btn');
+    if (sbAnalyticsBtn) {
+      sbAnalyticsBtn.addEventListener('click', function () {
+        openSupabaseModal(function () {
+          renderDevAnalytics(container);
+        });
+      });
+    }
+
+    var refreshAnalyticsBtn = container.querySelector('#dev-analytics-refresh-btn');
+    if (refreshAnalyticsBtn) {
+      refreshAnalyticsBtn.addEventListener('click', async function () {
+        refreshAnalyticsBtn.disabled = true;
+        try {
+          await S.syncFromSupabase(false);
+          QF.ui.toast('Đã cập nhật dữ liệu mới nhất từ Supabase.', 'success');
+          renderDevAnalytics(container);
+        } catch (err) {
+          QF.ui.toast(err.message || 'Không thể tải dữ liệu từ Supabase.', 'error');
+        } finally {
+          refreshAnalyticsBtn.disabled = false;
+        }
+      });
+    }
 
     container.querySelector('#dev-add-user-btn').addEventListener('click', openCreateUserModal);
 

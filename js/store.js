@@ -851,9 +851,17 @@
       state = emptyState();
       return;
     }
-    var prevIds = new Set((state && state.quizzes ? state.quizzes : []).filter(function (q) {
+    var prevQuizzes = (state && state.quizzes ? state.quizzes : []).filter(function (q) {
       return q.status === 'published';
-    }).map(function (q) { return q.id; }));
+    }).map(function (q) { return q.id; });
+    var prevIds = {};
+    prevQuizzes.forEach(function (id) { prevIds[id] = true; });
+
+    var prevAttemptIds = {};
+    (state && state.attempts ? state.attempts : []).forEach(function (a) { prevAttemptIds[a.id] = true; });
+
+    var prevUserIds = {};
+    (state && state.users ? state.users : []).forEach(function (u) { prevUserIds[u.id] = true; });
 
     var remoteState = await sbRpc('qf_get_state', { p_token: session.token });
     var nextState = {
@@ -865,16 +873,35 @@
       notifications: Array.isArray(remoteState.notifications) ? remoteState.notifications : []
     };
 
-    var changed = !state || JSON.stringify(state) !== JSON.stringify(nextState);
+    function dataSignature(s) {
+      if (!s) return '';
+      return JSON.stringify({
+        users: s.users || [],
+        quizzes: s.quizzes || [],
+        attempts: s.attempts || [],
+        bookmarks: s.bookmarks || {},
+        notifications: s.notifications || []
+      });
+    }
+
+    var changed = !state || dataSignature(state) !== dataSignature(nextState);
     state = nextState;
 
     if (changed) {
       var newQuizzes = nextState.quizzes.filter(function (q) {
-        return q.status === 'published' && !prevIds.has(q.id);
+        return q.status === 'published' && !prevIds[q.id];
+      });
+      var newAttempts = nextState.attempts.filter(function (a) {
+        return !prevAttemptIds[a.id];
+      });
+      var newUsers = nextState.users.filter(function (u) {
+        return !prevUserIds[u.id];
       });
       notifyListeners({
         type: 'sync',
-        newQuizzes: isPoll ? newQuizzes : []
+        newQuizzes: isPoll ? newQuizzes : [],
+        newAttempts: isPoll ? newAttempts : [],
+        newUsers: isPoll ? newUsers : []
       });
     }
   }
@@ -1747,6 +1774,10 @@
   }
 
   async function resetDemoData(confirmPassword) {
+    if (mode === 'supabase') {
+      throw new Error('Không hỗ trợ đặt lại toàn bộ dữ liệu Supabase trực tiếp trên trình duyệt. Hãy quản lý dữ liệu trong Supabase Dashboard.');
+    }
+
     if (mode === 'server') {
       await apiFetch('/api/reset', {
         method: 'POST',
