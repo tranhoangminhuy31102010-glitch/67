@@ -1,5 +1,505 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-17T00:00:00.000Z",
-  "quizzes": []
+  "version": 1797510796632,
+  "updatedAt": "2026-12-17T12:33:16.632Z",
+  "quizzes": [
+    {
+      "id": "quiz_790abdc9d332",
+      "title": "Đề cương ôn tập HKI GDKT&PL 11 (2026 2027)",
+      "status": "published",
+      "authorId": "u_dev_1",
+      "category": "KTPL",
+      "createdAt": "2026-12-17T12:26:34.110063+00:00",
+      "questions": [
+        {
+          "id": "q_mxrj9osz_vk0k4x",
+          "text": "Cạnh tranh trong sản xuất và lưu thông hàng hóa xuất phát từ nguyên nhân nào dưới đây?",
+          "type": "single",
+          "options": [
+            "Sự khác biệt về năng lực quản lý của các chủ thể kinh doanh.",
+            "Sự khác biệt về điều kiện sản xuất và lợi ích kinh tế độc lập giữa các chủ thể.",
+            "Sự can thiệp toàn diện của Nhà nước vào thị trường.",
+            "Sự khan hiếm hoàn toàn của các nguồn tài nguyên thiên nhiên."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_6cg7mf",
+          "text": "Một trong những mục đích quan trọng nhất của các chủ thể kinh tế khi tham gia cạnh tranh là gì?",
+          "type": "single",
+          "options": [
+            "Chia sẻ bí quyết công nghệ hoàn toàn miễn phí.",
+            "Giành các điều kiện thuận lợi trong sản xuất và tiêu thụ để thu lợi nhuận cao.",
+            "Triệt tiêu hoàn toàn các doanh nghiệp nhỏ trên thị trường.",
+            "Đưa nền kinh tế rơi vào tình trạng trì trệ, khủng hoảng."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_8s1og9",
+          "text": "Nội dung nào dưới đây không phải là biểu hiện của cạnh tranh lành mạnh trong kinh tế thị trường?",
+          "type": "single",
+          "options": [
+            "Nâng cao chất lượng sản phẩm và dịch vụ chăm sóc khách hàng.",
+            "Ứng dụng công nghệ tiên tiến để hạ giá thành sản phẩm.",
+            "Tung tin đồn thất thiệt để hạ uy tín của đối thủ cạnh tranh.",
+            "Đổi mới mẫu mã và cải tiến quy trình sản xuất."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            2
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_m6elje",
+          "text": "Khi các doanh nghiệp cùng loại nỗ lực cải tiến kỹ thuật, nâng cao năng suất lao động để sản xuất ra\nhàng hóa có chất lượng tốt hơn với giá cả rẻ hơn, đó là biểu hiện của hình thức cạnh tranh nào?",
+          "type": "single",
+          "options": [
+            "Cạnh tranh trong sản xuất.",
+            "Cạnh tranh ngoài vùng lãnh thổ.",
+            "Cạnh tranh tiêu cực.",
+            "Cạnh tranh độc quyền nhà nước."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_z8ph4c",
+          "text": "Thị trường lao động là nơi diễn ra các hoạt động thỏa thuận giữa bên cung và bên cầu về vấn đề gì dưới\nđây?",
+          "type": "single",
+          "options": [
+            "Giá cả hàng hóa tiêu dùng thiết yếu.",
+            "Tiền lương, điều kiện làm việc và các quyền lợi liên quan.",
+            "Lãi suất tiền gửi và hạn mức vay vốn ngân hàng.",
+            "Thuế thu nhập doanh nghiệp và thuế giá trị gia tăng. Trường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 1 of 7"
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_sdt9hk",
+          "text": "Hoạt động lao động nào dưới đây được pháp luật thừa nhận là việc làm?",
+          "type": "single",
+          "options": [
+            "Tham gia các hoạt động tổ chức tội phạm xuyên quốc gia.",
+            "Làm các công việc nội trợ phục vụ độc quyền cho các thành viên trong gia đình không tạo ra thu nhập.",
+            "Các hoạt động lao động mang lại thu nhập mà pháp luật không cấm.",
+            "Tham gia đánh bạc ăn tiền để mưu sinh hằng ngày."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            2
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_r24p91",
+          "text": "Trong quan hệ cung - cầu của thị trường lao động, bên nào đóng vai trò là bên cung lao động?",
+          "type": "single",
+          "options": [
+            "Người lao động có nhu cầu tìm kiếm việc làm.",
+            "Các doanh nghiệp và cơ sở sản xuất kinh doanh cần tuyển dụng nhân sự.",
+            "Các cơ quan quản lý nhà nước về lao động.",
+            "Các trung tâm dịch vụ việc làm và môi giới nhân sự."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_385072",
+          "text": "Đạo đức kinh doanh được hiểu là tập hợp các nguyên tắc, chuẩn mực đạo đức nào dưới đây?",
+          "type": "single",
+          "options": [
+            "Điều chỉnh và đánh giá hành vi của các chủ thể kinh doanh trong quan hệ sản xuất và trao đổi.",
+            "Do cơ quan lập pháp ban hành và bắt buộc áp dụng đối với mọi công dân.",
+            "Quy định mức thuế suất chi tiết mà các doanh nghiệp phải nộp hằng năm.",
+            "Chi phối trực tiếp các hoạt động chi tiêu tài chính công của Nhà nước."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_w8ztyk",
+          "text": "Biểu hiện nào dưới đây thể hiện rõ nét tính trách nhiệm với xã hội trong đạo đức kinh doanh của doanh\nnghiệp?",
+          "type": "single",
+          "options": [
+            "Cắt giảm tối đa chi phí bảo vệ môi trường để gia tăng lợi nhuận ngắn hạn.",
+            "Chủ động tham gia các hoạt động từ thiện và bảo vệ môi trường sống.",
+            "Che giấu thông tin về nguồn gốc nguyên liệu kém chất lượng của sản phẩm.",
+            "Ép buộc nhân viên làm việc quá giờ mà không trả thêm thù lao thỏa đáng."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_pxf4wz",
+          "text": "Hành vi nào dưới đây vi phạm các chuẩn mực về đạo đức kinh doanh?",
+          "type": "single",
+          "options": [
+            "Cung cấp thông tin trung thực về tính năng và chất lượng sản phẩm cho khách hàng.",
+            "Thực hiện đầy đủ nghĩa vụ đóng thuế cho Nhà nước theo đúng quy định.",
+            "Sản xuất và buôn bán hàng giả, hàng nhái kém chất lượng để trục lợi.",
+            "Đảm bảo môi trường làm việc an toàn và vệ sinh cho người lao động."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            2
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_bql28a",
+          "text": "Việc các doanh nghiệp không ngừng đổi mới công nghệ, cải tiến mẫu mã và nâng cao chất lượng sản\nphẩm nhằm thu hút khách hàng thể hiện mặt tích cực nào của cạnh tranh?",
+          "type": "single",
+          "options": [
+            "Kích thích lực lượng sản xuất, khoa học - kỹ thuật phát triển và năng suất lao động tăng lên.",
+            "Làm cho nền kinh tế luôn rơi vào tình trạng khủng hoảng thừa trầm trọng.",
+            "Triệt tiêu hoàn toàn sự phân hóa giàu nghèo giữa các chủ thể kinh doanh.",
+            "Buộc mọi doanh nghiệp phải liên kết độc quyền để ấn định mức giá chung. Trường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 2 of 7"
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_eehugf",
+          "text": "Tình huống nào dưới đây thể hiện mặt tiêu cực của cạnh tranh trong nền kinh tế thị trường?",
+          "type": "single",
+          "options": [
+            "Hai cửa hàng cùng mặt hàng liên tục giảm giá bán để thu hút người tiêu dùng mua sắm.",
+            "Doanh nghiệp A tung tin đồn giả mạo về chất lượng sản phẩm của đối thủ cạnh tranh B để giành thị phần.",
+            "Các doanh nghiệp cùng ngành chủ động liên kết để chia sẻ kinh nghiệm quản lý sản xuất hiệu quả.",
+            "Người tiêu dùng có thêm nhiều sự lựa chọn phong phú hơn về hàng hóa với mức giá hợp lý."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_v8mv5a",
+          "text": "Khi nguồn cung của một loại nông sản trên thị trường vượt quá nhu cầu tiêu dùng (cung lớn hơn cầu),\ncác hộ sản xuất buộc phải cạnh tranh với nhau bằng cách nào để tiêu thụ được sản phẩm?",
+          "type": "single",
+          "options": [
+            "Nâng giá bán sản phẩm lên mức cao nhất có thể.",
+            "Cải tiến chất lượng, giảm giá thành hoặc đưa ra các dịch vụ ưu đãi tốt hơn.",
+            "Ngừng hoàn toàn mọi hoạt động sản xuất và chuyển sang ngành nghề khác.",
+            "Ép buộc người tiêu dùng phải mua số lượng lớn sản phẩm."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_f1l5zl",
+          "text": "Trường hợp nào dưới đây phản ánh đúng mối quan hệ cung - cầu lao động trên thị trường khi nền kinh\ntế rơi vào tình trạng suy thoái?",
+          "type": "single",
+          "options": [
+            "Cung lao động lớn hơn cầu lao động, nhiều người khó tìm việc làm và tiền lương có xu hướng chững lại hoặc giảm.",
+            "Cầu lao động vượt quá cung lao động, các doanh nghiệp phải cạnh tranh gay gắt để thu hút nhân sự.",
+            "Cung và cầu lao động hoàn toàn cân bằng, không có sự biến động về tỷ lệ thất nghiệp.",
+            "Người lao động nắm thế chủ động hoàn toàn trong việc đàm phán mức lương cao và phúc lợi."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_q9k12f",
+          "text": "Hành vi nào dưới đây vi phạm các quy định pháp luật về quan hệ lao động và hợp đồng lao động?",
+          "type": "single",
+          "options": [
+            "Người sử dụng lao động ký kết hợp đồng lao động bằng văn bản trước khi người lao động chính thức nhận việc.",
+            "Doanh nghiệp đơn phương chấm dứt hợp đồng lao động trước thời hạn mà không tuân theo trình tự, thủ tục và lý do pháp luật quy định.",
+            "Người lao động báo trước cho người sử dụng lao động khi muốn chấm dứt hợp đồng lao động đúng thời hạn luật định.",
+            "Hai bên thỏa thuận rõ ràng về mức tiền lương, thời giờ làm việc và thời giờ nghỉ ngơi trong hợp đồng."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_3xdmnq",
+          "text": "Nhận định nào dưới đây là đúng khi bàn về mối quan hệ giữa thị trường lao động và vấn đề lựa chọn\nnghề nghiệp của học sinh THPT?",
+          "type": "single",
+          "options": [
+            "Học sinh chỉ nên chọn những ngành nghề đang có mức lương cao nhất tại thời điểm hiện tại mà không cần quan tâm đến xu hướng thị trường.",
+            "Việc nắm bắt tín hiệu cung - cầu và nhu cầu tuyển dụng của thị trường lao động giúp học sinh định hướng nghề nghiệp phù hợp với năng lực và nhu cầu xã hội.",
+            "Thị trường lao động không có bất kỳ tác động nào đến quyết định chọn trường hay chọn nghề của học sinh sau khi tốt nghiệp phổ thông.",
+            "Mọi học sinh ra trường đều phải tham gia vào khu vực kinh tế nhà nước do Nhà nước đã phân bổ sẵn việc làm. Trường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 3 of 7"
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_zpw0p2",
+          "text": "Tình huống nào dưới đây thể hiện việc người lao động chưa tận dụng tốt các cơ hội của thị trường lao\nđộng hiện đại?",
+          "type": "single",
+          "options": [
+            "Chủ động tham gia các khóa học nâng cao kỹ năng số và ngoại ngữ để đáp ứng yêu cầu tuyển dụng mới.",
+            "Thường xuyên cập nhật thông tin tuyển dụng từ các trung tâm dịch vụ việc làm uy tín và mạng lưới kết nối nghề nghiệp.",
+            "Trông chờ, ỷ lại hoàn toàn vào sự sắp xếp việc làm của cơ quan nhà nước mà không chủ động tìm kiếm cơ hội.",
+            "Linh hoạt chuyển đổi vị trí công việc phù hợp với năng lực bản thân và sự biến động của thị trường."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            2
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_vyz597",
+          "text": "Hành động nào dưới đây thể hiện sự kết hợp hài hòa giữa lợi ích kinh tế của doanh nghiệp và trách\nnhiệm đạo đức với xã hội?",
+          "type": "single",
+          "options": [
+            "Cắt giảm toàn bộ chi phí kiểm định chất lượng sản phẩm để tối ưu hóa lợi nhuận.",
+            "Đầu tư hệ thống xử lý nước thải đạt chuẩn trước khi xả ra môi trường dù tốn kém chi phí.",
+            "Giữ kín thông tin về các chất phụ gia độc hại có trong thực phẩm đóng hộp để tránh mất khách hàng.",
+            "Thuê nhân công giá rẻ, không ký hợp đồng lao động để né tránh nghĩa vụ bảo hiểm."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_9pygzs",
+          "text": "Việc một doanh nghiệp chủ động thu hồi toàn bộ lô sản phẩm bị lỗi kỹ thuật và công khai xin lỗi khách\nhàng trước khi cơ quan chức năng phát hiện phản ánh điều gì?",
+          "type": "single",
+          "options": [
+            "Doanh nghiệp thiếu năng lực quản lý chất lượng và vận hành sản xuất.",
+            "Doanh nghiệp coi trọng uy tín, sự trung thực và trách nhiệm đạo đức đối với người tiêu dùng.",
+            "Doanh nghiệp muốn cố tình gây chú ý để quảng cáo miễn phí trên truyền thông.",
+            "Doanh nghiệp sợ bị các đối thủ cạnh tranh kiện ra tòa án kinh tế."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_mkx5fk",
+          "text": "Tình huống nào dưới đây vi phạm các nguyên tắc về đạo đức kinh doanh trong quan hệ giữa doanh\nnghiệp với người lao động?",
+          "type": "single",
+          "options": [
+            "Doanh nghiệp thường xuyên tổ chức các lớp tập huấn nâng cao tay nghề miễn phí cho nhân viên.",
+            "Doanh nghiệp thực hiện đầy đủ các chế độ thưởng lễ, Tết và bảo hiểm xã hội theo đúng cam kết.",
+            "Doanh nghiệp xây dựng môi trường làm việc an toàn, trang bị đầy đủ dụng cụ bảo hộ lao động.",
+            "Doanh nghiệp yêu cầu nhân viên làm thêm giờ liên tục nhiều tháng liền nhưng từ chối trả lương làm thêm giờ."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            3
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_lg1ov9",
+          "text": "Trước áp lực cạnh tranh gay gắt từ các thương hiệu lớn trong nước và quốc tế, cửa hàng thời trang của\nchị H đang gặp tình trạng doanh thu sụt giảm nghiêm trọng do mẫu mã lỗi thời và giá cao. Nếu là chị H, em sẽ\nchọn phương án giải quyết nào dưới đây để nâng cao năng lực cạnh tranh cho cửa hàng theo đúng quy luật thị\ntrường?",
+          "type": "single",
+          "options": [
+            "Giữ nguyên mẫu mã cũ nhưng đồng loạt tăng giá bán để bù đắp phần doanh thu bị sụt giảm.",
+            "Thuê người tung tin đồn sai sự thật về chất lượng sản phẩm của đối thủ cạnh tranh để giành lại khách hàng.",
+            "Cắt giảm toàn bộ chi phí kiểm định chất lượng nguyên liệu để hạ giá thành sản phẩm xuống mức thấp nhất.",
+            "Đổi mới thiết kế, cải thiện chất lượng dịch vụ chăm sóc khách hàng và ứng dụng công nghệ bán hàng trực tuyến. Trường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 4 of 7"
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            3
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_nnyerl",
+          "text": "Trên thị trường trái cây sạch, mặc dù cùng kinh doanh một loại cam sành đạt chuẩn VietGAP, nhưng\ncửa hàng của anh M luôn có lượng khách mua đông đảo và ổn định hơn hẳn cửa hàng của anh K nhờ dịch vụ\ngiao hàng tận nơi nhanh chóng, chính sách đổi trả minh bạch và bao bì thân thiện với môi trường. Trong trường\nhợp này, các chủ thể kinh tế đang cạnh tranh với nhau bằng hình thức nào và thể hiện mặt tích cực gì?",
+          "type": "single",
+          "options": [
+            "Cạnh tranh giữa các ngành sản xuất khác nhau, góp phần làm gia tăng tình trạng độc quyền thị trường.",
+            "Cạnh tranh ngoài lĩnh vực sản xuất, làm bộc lộ rõ các mặt tiêu cực của nền kinh tế thị trường.",
+            "Cạnh tranh không lành mạnh, vi phạm các quy tắc đạo đức kinh doanh và thỏa thuận giá cả chung.",
+            "Cạnh tranh trong lưu thông hàng hóa, thúc đẩy nâng cao chất lượng dịch vụ và mang lại lợi ích tốt hơn cho người tiêu dùng."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            3
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_u6u5mo",
+          "text": "Công ty sản xuất nước giải khát X vừa phát hiện một số đối thủ cạnh tranh nhỏ lẻ trong khu vực đang\nsử dụng nhãn mác gần như giống hệt thiết kế của công ty để đánh lừa người tiêu dùng và bán với giá rẻ hơn\nnhiều. Nếu là giám đốc pháp lý của công ty X, em sẽ tư vấn ban lãnh đạo thực hiện hành động nào dưới đây để\nbảo vệ quyền lợi hợp pháp của doanh nghiệp?",
+          "type": "single",
+          "options": [
+            "Thuê nhóm xã hội đến đe dọa các cơ sở sản xuất nhỏ lẻ đó để buộc họ phải dừng việc kinh doanh ngay lập tức.",
+            "Giữ im lặng và tự chịu đựng thiệt hại vì cho rằng cạnh tranh trong kinh tế thị trường luôn khắc nghiệt và bất chấp thủ đoạn.",
+            "Ngay lập tức sản xuất hàng giả, hàng nhái kém chất lượng hơn để hạ giá bán cạnh tranh trực tiếp lại với họ.",
+            "Thu thập chứng cứ về hành vi xâm phạm quyền sở hữu trí tuệ và gửi đơn kiện đến các cơ quan chức năng có thẩm quyền để xử lý theo pháp luật."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            3
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_b876yv",
+          "text": "Mặc dù đã tốt nghiệp đại học ngành Quản trị kinh doanh với tấm bằng khá, nhưng anh T vẫn chưa tìm\nđược việc làm phù hợp sau nhiều tháng nộp hồ sơ. Nhận thấy thị trường lao động đang chuyển dịch mạnh mẽ\nsang kinh tế số, nếu là người thân của anh T, em sẽ đưa ra lời khuyên nào dưới đây để giúp anh cải thiện cơ hội\nviệc làm theo đúng tín hiệu của thị trường?",
+          "type": "single",
+          "options": [
+            "Chủ động tham gia các khóa đào tạo ngắn hạn về kỹ năng số, ngoại ngữ và linh hoạt ứng tuyển vào các vị trí kinh doanh trực tuyến hoặc marketing số.",
+            "Tiếp tục chờ đợi cơ hội từ các doanh nghiệp nhà nước phân bổ hoặc giữ nguyên hồ sơ cũ không cần thay đổi.",
+            "Chỉ tập trung vào một công ty lớn duy nhất và từ chối mọi cơ hội phỏng vấn ở các doanh nghiệp vừa và nhỏ.",
+            "Từ bỏ hoàn toàn việc tìm kiếm việc làm chuyên môn và không tham gia vào thị trường lao động nữa."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_95mygj",
+          "text": "Chị M được một công ty tư nhân nhận vào làm việc theo hợp đồng lao động có thời hạn 1 năm. Tuy\nnhiên, sau thời gian thử việc theo quy định đạt kết quả tốt, phía công ty vẫn yêu cầu chị ký tiếp một phụ lục hợp\nđồng thử việc khác không theo quy định và không đóng bảo hiểm xã hội. Nếu là chị M, em sẽ lựa chọn cách\nứng xử nào dưới đây để bảo vệ quyền lợi hợp pháp của mình?\nTrường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 5 of 7",
+          "type": "single",
+          "options": [
+            "Tìm hiểu kỹ các quy định của Bộ luật Lao động về thời gian thử việc, quyền lợi bảo hiểm và yêu cầu công ty ký kết hợp đồng chính thức theo đúng luật định.",
+            "Tự ý bỏ việc ngay lập tức mà không cần thông báo hay giải thích gì với ban giám đốc công ty.",
+            "Chấp nhận mọi điều kiện của công ty vì nghĩ rằng mới đi làm không nên tranh chấp với người sử dụng lao động.",
+            "Đăng tải thông tin bịa đặt, bôi nhọ uy tín của công ty lên mạng xã hội để trả đũa."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_mr3bkk",
+          "text": "Là học sinh cuối cấp THPT chuẩn bị bước vào giai đoạn lựa chọn nghề nghiệp, bạn K rất băn khoăn\ngiữa việc chọn ngành nghề theo sở thích cá nhân hay chọn ngành nghề mà thị trường lao động đang có nhu cầu\ntuyển dụng rất lớn nhưng bản thân chưa thực sự đam mê mạnh mẽ. Nếu em là bạn của K, em sẽ đưa ra lời\nkhuyên nào dưới đây để giúp K giải quyết hài hòa bài toán hướng nghiệp?",
+          "type": "single",
+          "options": [
+            "Bỏ qua hoàn toàn sở thích cá nhân, chỉ chọn ngành nào có mức lương cao nhất ngay tại thời điểm hiện tại.",
+            "Chỉ chọn học ngành mình thích bất chấp việc ngành đó đã bão hòa và không có đơn vị nào tuyển dụng.",
+            "Kết hợp đánh giá năng lực, sở thích bản thân với việc nghiên cứu dự báo nhu cầu nguồn nhân lực của thị trường lao động để chọn ngành học có điểm giao thoa phù hợp nhất.",
+            "Ngừng việc suy nghĩ chọn nghề và chờ đến khi tốt nghiệp phổ thông rồi tính tiếp."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            2
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_q0z1a1",
+          "text": "Anh K là chủ một cơ sở sản xuất nước mắm truyền thống. Dù gặp khó khăn lớn về tài chính và giá\nnguyên liệu đầu vào tăng cao, anh K vẫn kiên định với phương châm sản xuất nước mắm nguyên chất, không\nsử dụng hóa chất bảo quản độc hại và đảm bảo an toàn vệ sinh thực phẩm cho người tiêu dùng. Hành động của\nanh K thể hiện chuẩn mực nào dưới đây của đạo đức kinh doanh?",
+          "type": "single",
+          "options": [
+            "Đặt lợi nhuận tài chính lên trên hết và bất chấp mọi thủ đoạn để cạnh tranh.",
+            "Coi trọng uy tín, sự trung thực và trách nhiệm đạo đức đối với sức khỏe cộng đồng.",
+            "Vi phạm các quy định an toàn vệ sinh thực phẩm để tiết kiệm tối đa chi phí sản xuất.",
+            "Cố tình tung tin đồn sai sự thật để làm giảm uy tín của các đối thủ cạnh tranh khác."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            1
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_m81u7a",
+          "text": "Công ty thời trang X phát hiện một lô sản phẩm áo khoác xuất xưởng có một số đường may bị lỗi nhẹ,\nkhông ảnh hưởng đến độ an toàn nhưng có thể làm giảm tính thẩm mỹ. Nếu là giám đốc điều hành của công ty\nX, em sẽ chọn phương án giải quyết nào dưới đây để thể hiện đúng tinh thần đạo đức kinh doanh?",
+          "type": "single",
+          "options": [
+            "Giữ nguyên sản phẩm lỗi, bán giảm giá mạnh dưới hình thức \"hàng thanh lý\" nhưng ém nhẹm thông tin lỗi để đẩy nhanh hàng tồn kho.",
+            "Tiêu hủy toàn bộ sản phẩm và kiện ngược lại nhà cung cấp vải vì đã giao nguyên liệu kém chất lượng.",
+            "Đổ lỗi cho nhân viên phân xưởng và tìm cách tuồn số hàng lỗi đó sang các cửa hàng ở vùng sâu, vùng xa để tránh bị phát hiện.",
+            "Thu hồi toàn bộ lô hàng lỗi, tiến hành khắc phục hoàn thiện hoặc thông báo công khai tình trạng sản phẩm để khách hàng tự quyết định trước khi mua."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            3
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_5ouu6p",
+          "text": "Do ảnh hưởng của thiên tai, chuỗi cửa hàng thực phẩm sạch của chị H bị sụt giảm doanh thu nghiêm\ntrọng, đứng trước nguy cơ phá sản. Một số nhân viên đề xuất tạm thời mua thêm một ít nguồn rau củ không rõ\nnguồn gốc giá rẻ trộn vào để bán nhằm duy trì hoạt động và giữ chân khách hàng. Nếu là chị H, em sẽ lựa chọn\ncách ứng xử nào dưới đây?\nTrường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 6 of 7",
+          "type": "single",
+          "options": [
+            "Từ chối đề xuất đó, tìm kiếm các giải pháp tài chính hợp pháp khác và kiên quyết bảo vệ chất lượng, uy tín sản phẩm sạch đã cam kết với khách hàng.",
+            "Đồng ý ngay với đề xuất của nhân viên vì sự sống còn của doanh nghiệp trong giai đoạn khó khăn là trên hết.",
+            "Lén lút pha trộn nguồn rau củ đó nhưng dán nhãn mác hữu cơ cao cấp để lừa dối người tiêu dùng.",
+            "Sa thải ngay lập tức những nhân viên đã đưa ra đề xuất thiếu trung thực và đóng cửa vĩnh viễn cửa hàng."
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            0
+          ]
+        },
+        {
+          "id": "q_mxrj9osz_9konh6",
+          "text": "Công ty sản xuất thiết bị điện gia dụng Y nhận được nhiều phản hồi từ người lao động về việc xưởng\nsản xuất chưa được trang bị đầy đủ hệ thống thông gió và dụng cụ bảo hộ lao động đạt chuẩn, khiến không khí\nlàm việc oi bức, ngột ngạt. Trước phản ánh này, ban giám đốc công ty nên lựa chọn hành động nào dưới đây để\nthể hiện trách nhiệm đạo đức kinh doanh đối với người lao động?",
+          "type": "single",
+          "options": [
+            "Phớt lờ các phản hồi và đe dọa sẽ sa thải những nhân viên nào tiếp tục ý kiến về điều kiện làm việc.",
+            "Tăng ca liên tục để bù đắp thời gian người lao động phàn nàn và trừ lương nếu họ tiếp tục khiếu nại.",
+            "Chủ động đối thoại với người lao động, nhanh chóng đầu tư cải thiện hệ thống thông gió và trang bị đầy đủ bảo hộ lao động an toàn.",
+            "Chuyển toàn bộ trách nhiệm bảo hộ lao động sang cho người lao động tự túc mua sắm. Trường THPT Mạc Đĩnh Chi — Đề cương ôn tập HKI GDKT&PL 11 (2026-2027) Page 7 of 7"
+          ],
+          "imageUrl": "",
+          "explanation": "",
+          "correctIndices": [
+            2
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-17T12:26:34.110063+00:00",
+      "authorName": "Minh Huy Dev",
+      "difficulty": "easy",
+      "description": "",
+      "publishedAt": "2026-12-17T12:26:34.110063+00:00",
+      "showExplanation": false,
+      "passScorePercent": 60,
+      "shuffleQuestions": true,
+      "timeLimitMinutes": 10
+    }
+  ]
 }
