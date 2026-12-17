@@ -19,6 +19,7 @@
   var DEFAULT_CATEGORIES = ['Tin học', 'Tiếng Anh', 'Toán học', 'Lịch sử', 'Khoa học', 'Tổng hợp'];
 
   var state = null;
+  var memorySession = null;
   var mode = 'local'; // 'local' | 'server' | 'supabase'
   var listeners = [];
   var channel = null;
@@ -125,25 +126,26 @@
         raw = global.localStorage.getItem(STORAGE_KEYS.SESSION);
         if (raw) sourceStorage = global.localStorage;
       }
-      if (!raw) return null;
-      var parsed = JSON.parse(raw);
+      var parsed = raw ? JSON.parse(raw) : memorySession;
       if (!parsed || !parsed.userId) return null;
       if (parsed.expiresAt && Date.now() > Number(parsed.expiresAt)) {
         if (sourceStorage) sourceStorage.removeItem(STORAGE_KEYS.SESSION);
+        memorySession = null;
         return null;
       }
       return parsed;
     } catch (err) {
-      return null;
+      return memorySession;
     }
   }
 
-  function setSession(sessionObj, remember) {
+  function setSession(sessionObj, remember, silent) {
     var ttlMs = remember ? 7 * 24 * 3600 * 1000 : 8 * 3600 * 1000;
     var payload = Object.assign({}, sessionObj, {
       remember: Boolean(remember),
       expiresAt: sessionObj.expiresAt || (Date.now() + ttlMs)
     });
+    memorySession = payload;
     try {
       global.localStorage.removeItem(STORAGE_KEYS.SESSION);
       global.sessionStorage.removeItem(STORAGE_KEYS.SESSION);
@@ -155,10 +157,13 @@
     } catch (err) {
       // Ignore storage failures
     }
-    notifyListeners({ type: 'session' });
+    if (!silent) {
+      notifyListeners({ type: 'session' });
+    }
   }
 
   function clearSession(isExpired) {
+    memorySession = null;
     try {
       global.localStorage.removeItem(STORAGE_KEYS.SESSION);
       global.sessionStorage.removeItem(STORAGE_KEYS.SESSION);
@@ -995,14 +1000,20 @@
           body: { identifier: cleanId, password: pass, remember: Boolean(remember) }
         });
         clearLoginFailures(cleanId);
+        var cleanServerUser = sanitizeUser(res.user);
+        state = state || emptyState();
+        if (!state.users.some(function (u) { return u.id === cleanServerUser.id; })) {
+          state.users.push(cleanServerUser);
+        }
         setSession({
-          userId: res.user.id,
+          userId: cleanServerUser.id,
           token: res.token,
           expiresAt: res.expiresAt,
           loggedInAt: new Date().toISOString()
-        }, Boolean(remember));
+        }, Boolean(remember), true);
         await syncFromServer(false);
-        return sanitizeUser(res.user);
+        notifyListeners({ type: 'session' });
+        return cleanServerUser;
       } catch (err) {
         if (err && err.status === 401) {
           recordLoginFailure(cleanId);
@@ -1018,15 +1029,24 @@
           p_password: pass,
           p_remember: Boolean(remember)
         });
+        if (!sbRes || !sbRes.user || !sbRes.token) {
+          throw new Error('Phản hồi đăng nhập từ Supabase không hợp lệ.');
+        }
         clearLoginFailures(cleanId);
+        var cleanSbUser = sanitizeUser(sbRes.user);
+        state = state || emptyState();
+        if (!state.users.some(function (u) { return u.id === cleanSbUser.id; })) {
+          state.users.push(cleanSbUser);
+        }
         setSession({
-          userId: sbRes.user.id,
+          userId: cleanSbUser.id,
           token: sbRes.token,
           expiresAt: sbRes.expiresAt,
           loggedInAt: new Date().toISOString()
-        }, Boolean(remember));
+        }, Boolean(remember), true);
         await syncFromSupabase(false);
-        return sanitizeUser(sbRes.user);
+        notifyListeners({ type: 'session' });
+        return cleanSbUser;
       } catch (sbErr) {
         if (sbErr && (sbErr.status === 400 || sbErr.status === 401)) {
           recordLoginFailure(cleanId);
@@ -1093,14 +1113,20 @@
           password: password
         }
       });
+      var cleanServerReg = sanitizeUser(res.user);
+      state = state || emptyState();
+      if (!state.users.some(function (u) { return u.id === cleanServerReg.id; })) {
+        state.users.push(cleanServerReg);
+      }
       setSession({
-        userId: res.user.id,
+        userId: cleanServerReg.id,
         token: res.token,
         expiresAt: res.expiresAt,
         loggedInAt: new Date().toISOString()
-      }, false);
+      }, false, true);
       await syncFromServer(false);
-      return sanitizeUser(res.user);
+      notifyListeners({ type: 'session' });
+      return cleanServerReg;
     }
 
     if (mode === 'supabase') {
@@ -1110,14 +1136,23 @@
         p_display_name: displayName,
         p_password: password
       });
+      if (!sbRes || !sbRes.user || !sbRes.token) {
+        throw new Error('Phản hồi đăng ký từ Supabase không hợp lệ.');
+      }
+      var cleanSbReg = sanitizeUser(sbRes.user);
+      state = state || emptyState();
+      if (!state.users.some(function (u) { return u.id === cleanSbReg.id; })) {
+        state.users.push(cleanSbReg);
+      }
       setSession({
-        userId: sbRes.user.id,
+        userId: cleanSbReg.id,
         token: sbRes.token,
         expiresAt: sbRes.expiresAt,
         loggedInAt: new Date().toISOString()
-      }, false);
+      }, false, true);
       await syncFromSupabase(false);
-      return sanitizeUser(sbRes.user);
+      notifyListeners({ type: 'session' });
+      return cleanSbReg;
     }
 
     var dup = state.users.find(function (u) {
