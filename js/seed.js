@@ -354,7 +354,7 @@
         displayName: 'Nguyễn Minh Dev',
         bio: 'Quản trị viên & người biên soạn đề ôn tập QuizFlow.',
         passwordSalt: devSalt,
-        passwordHash: hashPassword('dev123', devSalt),
+        passwordHash: hashPassword('QuizFlow@2026', devSalt),
         role: 'developer',
         avatarColor: '#7C3AED',
         createdAt: hoursAgo(240)
