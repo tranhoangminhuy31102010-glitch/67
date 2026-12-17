@@ -11,19 +11,22 @@
     LOCKOUT: 'quizflow_v1_lockout',
     GH_CONFIG: 'quizflow_v1_gh_config',
     GH_TOKEN: 'quizflow_v1_gh_token',
-    GH_META: 'quizflow_v1_gh_meta'
+    GH_META: 'quizflow_v1_gh_meta',
+    SB_CONFIG: 'quizflow_v1_sb_config'
   };
 
   var RESERVED_USERNAMES = ['admin', 'root', 'system', 'administrator', 'support', 'moderator', 'null', 'undefined'];
   var DEFAULT_CATEGORIES = ['Tin học', 'Tiếng Anh', 'Toán học', 'Lịch sử', 'Khoa học', 'Tổng hợp'];
 
   var state = null;
-  var mode = 'local'; // 'local' | 'server'
+  var mode = 'local'; // 'local' | 'server' | 'supabase'
   var listeners = [];
   var channel = null;
   var pollTimer = null;
   var ghPollTimer = null;
+  var sbPollTimer = null;
   var repoGhConfig = null;
+  var repoSbConfig = null;
   var initialized = false;
 
   /* ------------------------------------------------------------------------
@@ -166,9 +169,19 @@
   }
 
   async function logout() {
+    var session = getSession();
     if (mode === 'server') {
       try {
         await apiFetch('/api/auth/logout', { method: 'POST', body: {} });
+      } catch (err) {
+        // Ignore network errors during logout
+      }
+      state = emptyState();
+    } else if (mode === 'supabase') {
+      try {
+        if (session && session.token) {
+          await sbRpc('qf_logout', { p_token: session.token });
+        }
       } catch (err) {
         // Ignore network errors during logout
       }
@@ -472,7 +485,22 @@
           }
         }
       } catch (err) {
-        // Fall through to static file fallback
+        // Fall through to raw.githubusercontent.com fallback
+      }
+
+      if (!remoteData) {
+        var rawUrl = 'https://raw.githubusercontent.com/' +
+          encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/' +
+          encodeURIComponent(cfg.branch) + '/' + cfg.path.split('/').map(encodeURIComponent).join('/') +
+          '?t=' + Date.now();
+        try {
+          var rawRes = await fetch(rawUrl, { cache: 'no-store' });
+          if (rawRes.ok) {
+            remoteData = await rawRes.json();
+          }
+        } catch (err2) {
+          // Fall through to static file fallback
+        }
       }
     }
 
@@ -631,6 +659,222 @@
   }
 
   /* ------------------------------------------------------------------------
+     Supabase Cloud Sync
+     ------------------------------------------------------------------------ */
+  function normalizeSbUrl(url) {
+    return String(url || '').trim().replace(/\/+$/, '');
+  }
+
+  async function loadRepoSbConfig() {
+    if (!global.location || (global.location.protocol !== 'http:' && global.location.protocol !== 'https:')) {
+      return null;
+    }
+    try {
+      var res = await fetch('./data/supabase-config.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return null;
+      var data = await res.json();
+      if (data && data.url && data.anonKey) {
+        repoSbConfig = {
+          url: normalizeSbUrl(data.url),
+          anonKey: String(data.anonKey).trim()
+        };
+        return repoSbConfig;
+      }
+    } catch (err) {
+      // Ignore if not present
+    }
+    return null;
+  }
+
+  function getSupabaseConfig() {
+    try {
+      var raw = global.localStorage.getItem(STORAGE_KEYS.SB_CONFIG);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.url && parsed.anonKey) {
+          return {
+            url: normalizeSbUrl(parsed.url),
+            anonKey: String(parsed.anonKey).trim(),
+            source: 'local'
+          };
+        }
+      }
+    } catch (err) {
+      // Ignore storage errors
+    }
+    if (repoSbConfig && repoSbConfig.url && repoSbConfig.anonKey) {
+      return {
+        url: repoSbConfig.url,
+        anonKey: repoSbConfig.anonKey,
+        source: 'repo'
+      };
+    }
+    return { url: '', anonKey: '', source: '' };
+  }
+
+  function isSupabaseConfigured() {
+    var cfg = getSupabaseConfig();
+    return Boolean(cfg.url && cfg.anonKey);
+  }
+
+  function startSupabasePolling() {
+    if (sbPollTimer) return;
+    sbPollTimer = global.setInterval(function () {
+      if (mode !== 'supabase' || !getSession()) return;
+      syncFromSupabase(true).catch(function () {
+        // Ignore transient poll errors
+      });
+    }, 8000);
+  }
+
+  function saveSupabaseConfig(url, anonKey) {
+    var cleanUrl = normalizeSbUrl(url);
+    var cleanKey = String(anonKey || '').trim();
+    if (!cleanUrl || !cleanKey) {
+      throw new Error('Vui lòng nhập đầy đủ Supabase Project URL và Anon Key.');
+    }
+    try {
+      global.localStorage.setItem(STORAGE_KEYS.SB_CONFIG, JSON.stringify({
+        url: cleanUrl,
+        anonKey: cleanKey
+      }));
+    } catch (err) {
+      throw new Error('Không thể lưu cấu hình Supabase vào trình duyệt.');
+    }
+    if (mode !== 'server') {
+      mode = 'supabase';
+      state = emptyState();
+      startSupabasePolling();
+      notifyListeners({ type: 'sync', newQuizzes: [] });
+    }
+    return { url: cleanUrl, anonKey: cleanKey };
+  }
+
+  function clearSupabaseConfig() {
+    try {
+      global.localStorage.removeItem(STORAGE_KEYS.SB_CONFIG);
+    } catch (err) {
+      // Ignore
+    }
+    if (!isSupabaseConfigured() && mode === 'supabase') {
+      if (sbPollTimer) {
+        global.clearInterval(sbPollTimer);
+        sbPollTimer = null;
+      }
+      mode = 'local';
+      state = loadLocalData();
+      notifyListeners({ type: 'sync', newQuizzes: [] });
+    }
+  }
+
+  async function sbRpc(fnName, params, overrideCfg) {
+    var cfg = overrideCfg || getSupabaseConfig();
+    if (!cfg || !cfg.url || !cfg.anonKey) {
+      throw new Error('Chưa cấu hình Supabase.');
+    }
+    var endpoint = normalizeSbUrl(cfg.url) + '/rest/v1/rpc/' + encodeURIComponent(fnName);
+    var res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': cfg.anonKey,
+        'Authorization': 'Bearer ' + cfg.anonKey
+      },
+      body: JSON.stringify(params || {})
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) {
+      var errMsg = (data && (data.message || data.error || data.hint)) || ('Lỗi Supabase (HTTP ' + res.status + ')');
+      if (res.status === 401 || res.status === 403) {
+        errMsg = 'Supabase Anon Key không hợp lệ hoặc bị từ chối quyền truy cập.';
+      }
+      if (!overrideCfg && fnName !== 'qf_login' && fnName !== 'qf_register' && (errMsg.indexOf('Phiên đăng nhập') !== -1 || errMsg.indexOf('hết hạn') !== -1)) {
+        state = emptyState();
+        clearSession(true);
+      }
+      var err = new Error(errMsg);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  async function testSupabaseConnection(url, anonKey) {
+    var cleanUrl = normalizeSbUrl(url);
+    var cleanKey = String(anonKey || '').trim();
+    if (!cleanUrl || !cleanKey) {
+      throw new Error('Vui lòng nhập đầy đủ Project URL và Anon Key.');
+    }
+    var endpoint = cleanUrl + '/rest/v1/rpc/qf_get_state';
+    var res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': cleanKey,
+        'Authorization': 'Bearer ' + cleanKey
+      },
+      body: JSON.stringify({ p_token: '' })
+    });
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('Anon Key không hợp lệ (HTTP ' + res.status + ').');
+    }
+    if (res.status === 404) {
+      throw new Error('Không tìm thấy hàm trên Supabase. Bạn hãy chạy file supabase-schema.sql trong SQL Editor trước.');
+    }
+    return { ok: true };
+  }
+
+  function downloadSupabaseConfigJson(url, anonKey) {
+    var cfg = {
+      url: normalizeSbUrl(url || getSupabaseConfig().url),
+      anonKey: String(anonKey || getSupabaseConfig().anonKey || '').trim()
+    };
+    var blob = new Blob([JSON.stringify(cfg, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+    var objUrl = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = objUrl;
+    a.download = 'supabase-config.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(objUrl);
+  }
+
+  async function syncFromSupabase(isPoll) {
+    var session = getSession();
+    if (!session || !session.token) {
+      state = emptyState();
+      return;
+    }
+    var prevIds = new Set((state && state.quizzes ? state.quizzes : []).filter(function (q) {
+      return q.status === 'published';
+    }).map(function (q) { return q.id; }));
+
+    var remoteState = await sbRpc('qf_get_state', { p_token: session.token });
+    var nextState = {
+      version: Number(remoteState.version) || 1,
+      users: Array.isArray(remoteState.users) ? remoteState.users : [],
+      quizzes: Array.isArray(remoteState.quizzes) ? remoteState.quizzes : [],
+      attempts: Array.isArray(remoteState.attempts) ? remoteState.attempts : [],
+      bookmarks: remoteState.bookmarks && typeof remoteState.bookmarks === 'object' ? remoteState.bookmarks : {},
+      notifications: Array.isArray(remoteState.notifications) ? remoteState.notifications : []
+    };
+
+    var changed = !state || JSON.stringify(state) !== JSON.stringify(nextState);
+    state = nextState;
+
+    if (changed) {
+      var newQuizzes = nextState.quizzes.filter(function (q) {
+        return q.status === 'published' && !prevIds.has(q.id);
+      });
+      notifyListeners({
+        type: 'sync',
+        newQuizzes: isPoll ? newQuizzes : []
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
   async function init() {
@@ -689,15 +933,30 @@
     }
 
     if (mode === 'local') {
-      await loadRepoGhConfig();
-      if (isGitHubConfigured()) {
-        pullFromGitHub({ silent: true }).catch(function () {});
-        ghPollTimer = global.setInterval(function () {
-          var cfg = getGitHubConfig();
-          if (getSession() && cfg.autoSync !== false) {
-            pullFromGitHub({ silent: true }).catch(function () {});
+      await loadRepoSbConfig();
+      if (isSupabaseConfigured()) {
+        mode = 'supabase';
+        if (getSession() && getSession().token) {
+          try {
+            await syncFromSupabase(false);
+          } catch (sbErr) {
+            state = emptyState();
           }
-        }, 20000);
+        } else {
+          state = emptyState();
+        }
+        startSupabasePolling();
+      } else {
+        await loadRepoGhConfig();
+        if (isGitHubConfigured()) {
+          pullFromGitHub({ silent: true }).catch(function () {});
+          ghPollTimer = global.setInterval(function () {
+            var cfg = getGitHubConfig();
+            if (getSession() && cfg.autoSync !== false) {
+              pullFromGitHub({ silent: true }).catch(function () {});
+            }
+          }, 20000);
+        }
       }
     }
 
@@ -749,6 +1008,30 @@
           recordLoginFailure(cleanId);
         }
         throw err;
+      }
+    }
+
+    if (mode === 'supabase') {
+      try {
+        var sbRes = await sbRpc('qf_login', {
+          p_identifier: cleanId,
+          p_password: pass,
+          p_remember: Boolean(remember)
+        });
+        clearLoginFailures(cleanId);
+        setSession({
+          userId: sbRes.user.id,
+          token: sbRes.token,
+          expiresAt: sbRes.expiresAt,
+          loggedInAt: new Date().toISOString()
+        }, Boolean(remember));
+        await syncFromSupabase(false);
+        return sanitizeUser(sbRes.user);
+      } catch (sbErr) {
+        if (sbErr && (sbErr.status === 400 || sbErr.status === 401)) {
+          recordLoginFailure(cleanId);
+        }
+        throw sbErr;
       }
     }
 
@@ -820,6 +1103,23 @@
       return sanitizeUser(res.user);
     }
 
+    if (mode === 'supabase') {
+      var sbRes = await sbRpc('qf_register', {
+        p_username: username,
+        p_email: email,
+        p_display_name: displayName,
+        p_password: password
+      });
+      setSession({
+        userId: sbRes.user.id,
+        token: sbRes.token,
+        expiresAt: sbRes.expiresAt,
+        loggedInAt: new Date().toISOString()
+      }, false);
+      await syncFromSupabase(false);
+      return sanitizeUser(sbRes.user);
+    }
+
     var dup = state.users.find(function (u) {
       return u.username.toLowerCase() === username.toLowerCase() || u.email.toLowerCase() === email;
     });
@@ -877,6 +1177,19 @@
       return sanitizeUser(res.user);
     }
 
+    if (mode === 'supabase') {
+      var session = getSession();
+      var sbUser = await sbRpc('qf_update_profile', {
+        p_token: session ? session.token : '',
+        p_display_name: displayName,
+        p_bio: bio,
+        p_avatar_color: avatarColor
+      });
+      await syncFromSupabase(false);
+      notifyListeners({ type: 'session' });
+      return sanitizeUser(sbUser);
+    }
+
     var next = clone(state);
     var idx = next.users.findIndex(function (u) { return u.id === userId; });
     if (idx === -1) throw new Error('Không tìm thấy tài khoản.');
@@ -900,6 +1213,17 @@
         body: { oldPassword: oldPass, newPassword: newPass }
       });
       await syncFromServer(false);
+      return true;
+    }
+
+    if (mode === 'supabase') {
+      var session = getSession();
+      await sbRpc('qf_change_password', {
+        p_token: session ? session.token : '',
+        p_old_password: oldPass,
+        p_new_password: newPass
+      });
+      await syncFromSupabase(false);
       return true;
     }
 
@@ -954,6 +1278,20 @@
       return sanitizeUser(res.user);
     }
 
+    if (mode === 'supabase') {
+      var session = getSession();
+      var sbUser = await sbRpc('qf_create_user_by_dev', {
+        p_token: session ? session.token : '',
+        p_username: username,
+        p_email: email,
+        p_display_name: displayName,
+        p_password: password,
+        p_role: role
+      });
+      await syncFromSupabase(false);
+      return sanitizeUser(sbUser);
+    }
+
     var dup = state.users.find(function (u) {
       return u.username.toLowerCase() === username.toLowerCase() || u.email.toLowerCase() === email;
     });
@@ -988,6 +1326,17 @@
       });
       await syncFromServer(false);
       return sanitizeUser(res.user);
+    }
+
+    if (mode === 'supabase') {
+      var session = getSession();
+      var sbUser = await sbRpc('qf_update_user_role', {
+        p_token: session ? session.token : '',
+        p_target_user_id: userId,
+        p_role: targetRole
+      });
+      await syncFromSupabase(false);
+      return sanitizeUser(sbUser);
     }
 
     var next = clone(state);
@@ -1045,6 +1394,17 @@
       await syncFromServer(false);
       notifyListeners({ type: 'quizzes' });
       return clone(res.quiz);
+    }
+
+    if (mode === 'supabase') {
+      var session = getSession();
+      var sbSaved = await sbRpc('qf_save_quiz', {
+        p_token: session ? session.token : '',
+        p_quiz: quizPayload
+      });
+      await syncFromSupabase(false);
+      notifyListeners({ type: 'quizzes' });
+      return getQuizById(sbSaved.id) || clone(sbSaved);
     }
 
     var next = clone(state);
@@ -1149,6 +1509,17 @@
       return true;
     }
 
+    if (mode === 'supabase') {
+      var session = getSession();
+      await sbRpc('qf_delete_quiz', {
+        p_token: session ? session.token : '',
+        p_quiz_id: quizId
+      });
+      await syncFromSupabase(false);
+      notifyListeners({ type: 'quizzes' });
+      return true;
+    }
+
     var next = clone(state);
     next.quizzes = next.quizzes.filter(function (q) { return q.id !== quizId; });
     next.notifications = next.notifications.filter(function (n) { return n.quizId !== quizId; });
@@ -1206,6 +1577,16 @@
       return clone(res.attempt);
     }
 
+    if (mode === 'supabase') {
+      var session = getSession();
+      var sbAttempt = await sbRpc('qf_save_attempt', {
+        p_token: session ? session.token : '',
+        p_attempt: saved
+      });
+      await syncFromSupabase(false);
+      return clone(sbAttempt);
+    }
+
     var next = clone(state);
     next.attempts.unshift(saved);
     next.version += 1;
@@ -1230,6 +1611,16 @@
       });
       await syncFromServer(false);
       return Boolean(res.bookmarked);
+    }
+
+    if (mode === 'supabase') {
+      var session = getSession();
+      var sbRes = await sbRpc('qf_toggle_bookmark', {
+        p_token: session ? session.token : '',
+        p_quiz_id: quizId
+      });
+      await syncFromSupabase(false);
+      return Boolean(sbRes && sbRes.bookmarked);
     }
 
     var next = clone(state);
@@ -1266,6 +1657,16 @@
     if (mode === 'server') {
       await apiFetch('/api/notifications/read', { method: 'POST', body: {} });
       await syncFromServer(false);
+      notifyListeners({ type: 'notifications' });
+      return;
+    }
+
+    if (mode === 'supabase') {
+      var session = getSession();
+      await sbRpc('qf_mark_notifications_read', {
+        p_token: session ? session.token : ''
+      });
+      await syncFromSupabase(false);
       notifyListeners({ type: 'notifications' });
       return;
     }
@@ -1381,6 +1782,13 @@
     isGitHubConfigured: isGitHubConfigured,
     isGitHubPushEnabled: isGitHubPushEnabled,
     pullFromGitHub: pullFromGitHub,
-    pushToGitHub: pushToGitHub
+    pushToGitHub: pushToGitHub,
+    getSupabaseConfig: getSupabaseConfig,
+    isSupabaseConfigured: isSupabaseConfigured,
+    saveSupabaseConfig: saveSupabaseConfig,
+    clearSupabaseConfig: clearSupabaseConfig,
+    testSupabaseConnection: testSupabaseConnection,
+    downloadSupabaseConfigJson: downloadSupabaseConfigJson,
+    syncFromSupabase: syncFromSupabase
   };
 })(window);

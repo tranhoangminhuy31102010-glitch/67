@@ -19,6 +19,104 @@
 
   function bindDevSubnavEvents() {}
 
+  function openSupabaseModal(onDone) {
+    var cfg = S.getSupabaseConfig();
+    var isConnected = S.getMode() === 'supabase';
+
+    var bodyHtml =
+      '<div id="sb-sync-err" class="form-error hidden"></div>' +
+      '<div style="padding:10px 12px; border-radius:var(--radius-md); background:var(--bg-surface-subtle); border:1px solid var(--border-color); margin-bottom:14px; font-size:0.84rem;">' +
+      '  <div style="font-weight:700; margin-bottom:4px;">Cách theo dõi mọi tài khoản & bài làm học viên qua Supabase (Miễn phí):</div>' +
+      '  <ol style="margin:0; padding-left:18px; color:var(--text-secondary); line-height:1.6;">' +
+      '    <li>Tạo project miễn phí tại <strong>supabase.com</strong> → mở <strong>SQL Editor</strong> → dán và chạy toàn bộ nội dung file <code class="inline-code">supabase-schema.sql</code>.</li>' +
+      '    <li>Vào <strong>Project Settings → API</strong>, copy <strong>Project URL</strong> và <strong>anon public key</strong> dán vào 2 ô bên dưới rồi bấm <strong>Kiểm tra & Kết nối</strong>.</li>' +
+      '    <li>Bấm <strong>Tải file supabase-config.json</strong> và tải lên thư mục <code class="inline-code">data/</code> trên GitHub để học viên ở mọi máy tự động kết nối cùng dữ liệu.</li>' +
+      '  </ol>' +
+      '</div>' +
+      '<div class="form-group">' +
+      '  <label class="form-label" for="sb-url">Supabase Project URL *</label>' +
+      '  <input id="sb-url" class="form-control" type="url" value="' + U.escapeHtml(cfg.url || '') + '" placeholder="https://xxxxxxxxxxxx.supabase.co">' +
+      '</div>' +
+      '<div class="form-group">' +
+      '  <label class="form-label" for="sb-anon-key">Supabase Anon Public Key *</label>' +
+      '  <textarea id="sb-anon-key" class="form-control" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">' + U.escapeHtml(cfg.anonKey || '') + '</textarea>' +
+      '  <span class="text-muted" style="font-size:0.78rem;">Chỉ dùng Anon Public Key (tuyệt đối không dán service_role key).</span>' +
+      '</div>' +
+      (isConnected
+        ? '<div class="text-success" style="font-size:0.84rem; font-weight:600;">Trạng thái: Đang kết nối Supabase Cloud (' + (cfg.source === 'repo' ? 'từ file data/supabase-config.json' : 'lưu trên trình duyệt này') + ')</div>'
+        : '');
+
+    var footerHtml =
+      '<div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:8px; flex-wrap:wrap;">' +
+      '  <div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+           (cfg.source === 'local' ? '<button type="button" id="sb-disconnect-btn" class="btn btn-danger btn-sm">Ngắt kết nối cục bộ</button>' : '') +
+      '    <button type="button" id="sb-download-btn" class="btn btn-secondary btn-sm">' + U.icons.download + ' Tải file supabase-config.json</button>' +
+      '  </div>' +
+      '  <div style="display:flex; gap:8px;">' +
+      '    <button type="button" class="btn btn-secondary" data-close-modal>Đóng</button>' +
+      '    <button type="button" id="sb-test-save-btn" class="btn btn-dev">' + U.icons.check + ' Kiểm tra & Kết nối</button>' +
+      '  </div>' +
+      '</div>';
+
+    QF.ui.openModal({
+      title: 'Kết nối Supabase Cloud (Theo dõi Học viên)',
+      bodyHtml: bodyHtml,
+      footerHtml: footerHtml,
+      size: 'lg',
+      onMount: function (modalEl) {
+        var errBox = modalEl.querySelector('#sb-sync-err');
+
+        function readForm() {
+          return {
+            url: modalEl.querySelector('#sb-url').value.trim(),
+            anonKey: modalEl.querySelector('#sb-anon-key').value.trim()
+          };
+        }
+
+        var discBtn = modalEl.querySelector('#sb-disconnect-btn');
+        if (discBtn) {
+          discBtn.addEventListener('click', function () {
+            S.clearSupabaseConfig();
+            QF.ui.closeModal();
+            QF.ui.toast('Đã ngắt cấu hình Supabase cục bộ.', 'info');
+            if (typeof onDone === 'function') onDone();
+          });
+        }
+
+        modalEl.querySelector('#sb-download-btn').addEventListener('click', function () {
+          errBox.classList.add('hidden');
+          var form = readForm();
+          if (!form.url || !form.anonKey) {
+            errBox.textContent = 'Vui lòng nhập Project URL và Anon Key trước khi tải file.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          S.downloadSupabaseConfigJson(form.url, form.anonKey);
+          QF.ui.toast('Đã tải supabase-config.json! Hãy tải file này vào thư mục data/ trên GitHub.', 'success');
+        });
+
+        modalEl.querySelector('#sb-test-save-btn').addEventListener('click', async function () {
+          errBox.classList.add('hidden');
+          var form = readForm();
+          var btn = modalEl.querySelector('#sb-test-save-btn');
+          btn.disabled = true;
+          try {
+            await S.testSupabaseConnection(form.url, form.anonKey);
+            S.saveSupabaseConfig(form.url, form.anonKey);
+            QF.ui.closeModal();
+            QF.ui.toast('Kết nối Supabase thành công! Hãy đăng nhập lại bằng tài khoản Developer trên Supabase.', 'success');
+            if (typeof onDone === 'function') onDone();
+          } catch (err) {
+            errBox.textContent = err.message || 'Không thể kết nối Supabase.';
+            errBox.classList.remove('hidden');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      }
+    });
+  }
+
   function openGitHubSyncModal(onSynced) {
     var cfg = S.getGitHubConfig();
     var hasToken = Boolean(S.getGitHubToken());
@@ -712,16 +810,30 @@
     });
 
     var ghConnected = S.isGitHubPushEnabled();
+    var sbConnected = S.getMode() === 'supabase';
+    var showGhPrompt = S.getMode() === 'local' && !ghConnected;
 
     container.innerHTML =
       '<div class="container">' +
       renderDevSubnav('dashboard') +
+      (showGhPrompt
+        ? '<div class="card" style="margin-bottom:18px; border-color:var(--warning); background:var(--warning-soft); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">' +
+          '  <div style="font-size:0.9rem; color:var(--warning-text);">' +
+          '    <strong>Chưa bật Đồng bộ GitHub trên máy này:</strong> Các bài bạn tạo hiện chỉ lưu trên máy này. Hãy kết nối GitHub Token để máy khác mở link là thấy bài ngay.' +
+          '  </div>' +
+          '  <button type="button" id="dev-gh-banner-btn" class="btn btn-dev btn-sm">' + U.icons.refresh + ' Kết nối Đồng bộ GitHub</button>' +
+          '</div>'
+        : '') +
       '  <div class="page-header">' +
       '    <div>' +
       '      <h1 class="page-title">Developer Studio — Quản lý bài ôn tập</h1>' +
       '      <p class="page-subtitle">Tạo, chỉnh sửa và đăng bài công khai để Tài khoản Thường thấy và làm ngay</p>' +
       '    </div>' +
       '    <div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+      '      <button type="button" id="dev-supabase-btn" class="btn btn-secondary">' +
+               U.icons.shield + ' Supabase ' +
+               (sbConnected ? '<span class="badge badge-success">Đã kết nối</span>' : '<span class="badge badge-neutral">Chưa bật</span>') +
+      '      </button>' +
       '      <button type="button" id="dev-github-sync-btn" class="btn btn-secondary">' +
                U.icons.refresh + ' Đồng bộ GitHub ' +
                (ghConnected ? '<span class="badge badge-success">Bật</span>' : '<span class="badge badge-neutral">Chưa bật</span>') +
@@ -906,6 +1018,21 @@
     container.querySelector('#dev-cat-select').addEventListener('change', function (e) {
       dashFilter.category = e.target.value;
       renderTable();
+    });
+
+    var ghBannerBtn = container.querySelector('#dev-gh-banner-btn');
+    if (ghBannerBtn) {
+      ghBannerBtn.addEventListener('click', function () {
+        openGitHubSyncModal(function () {
+          renderDevDashboard(container);
+        });
+      });
+    }
+
+    container.querySelector('#dev-supabase-btn').addEventListener('click', function () {
+      openSupabaseModal(function () {
+        renderDevDashboard(container);
+      });
     });
 
     container.querySelector('#dev-github-sync-btn').addEventListener('click', function () {

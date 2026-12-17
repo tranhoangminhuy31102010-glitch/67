@@ -94,7 +94,8 @@
 }
 
 .app-shell.quiz-focus-mode .app-main {
-  padding-top: 16px;
+  padding-top: 14px;
+  padding-bottom: 40px;
 }
 
 .app-shell.quiz-focus-mode.sidebar-mobile-open .app-sidebar {
@@ -316,14 +317,25 @@
 /* Quiz Player 2-column Layout */
 .quiz-player-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 312px;
   gap: 22px;
   align-items: start;
 }
 
 .quiz-sidebar-sticky {
   position: sticky;
-  top: 96px;
+  top: 84px;
+}
+
+@media (min-width: 961px) {
+  .quiz-player-layout.zen-collapsed {
+    grid-template-columns: minmax(0, 840px);
+    justify-content: center;
+  }
+
+  .quiz-player-layout.zen-collapsed .quiz-sidebar-sticky {
+    display: none;
+  }
 }
 
 /* Developer Editor Layout */
@@ -431,6 +443,11 @@
 
   .quiz-sidebar-sticky {
     position: static;
+  }
+
+  .app-shell.quiz-focus-mode .app-main {
+    padding-top: 0;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
 
   .header-search {

@@ -7,6 +7,18 @@ QuizFlow là ứng dụng web ôn tập trắc nghiệm hoàn chỉnh hỗ trợ
 
 ---
 
+## Theo dõi Học viên & Đồng bộ thời gian thực qua Supabase (Khuyên dùng cho GitHub Pages)
+
+Khi host trên GitHub Pages, để **Developer theo dõi toàn bộ tài khoản học viên mới đăng ký và điểm số/lịch sử làm bài từ mọi máy**:
+
+1. **Tạo project miễn phí tại [supabase.com](https://supabase.com)** → vào **SQL Editor** → dán toàn bộ nội dung file `supabase-schema.sql` và bấm **Run**.
+2. Vào **Project Settings → API**, lấy **Project URL** và **anon public key**:
+   - Điền vào file `data/supabase-config.json` (hoặc mở **Developer Studio → Supabase**, dán 2 thông tin rồi bấm **Tải file supabase-config.json**).
+   - Tải file `data/supabase-config.json` lên GitHub repository của bạn.
+3. **Hoàn tất**: Từ lúc này, mọi máy mở link GitHub Pages đều tự động kết nối Supabase. Học viên đăng ký/làm bài ở máy khác sẽ hiện ngay trong mục **Thống kê** và **Tài khoản** của Developer.
+
+---
+
 ## Đồng bộ giữa Máy A và Máy B bằng GitHub Pages
 
 1. **Up toàn bộ web lên GitHub Repository** (gồm `index.html`, `css/`, `js/`, `data/github-config.json`, `data/public-quizzes.json`) và bật **GitHub Pages** cho nhánh `main`.

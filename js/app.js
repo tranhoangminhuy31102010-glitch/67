@@ -560,9 +560,12 @@
   function renderFooter() {
     var footer = document.getElementById('app-footer');
     if (!footer) return;
-    var modeLabel = S.getMode() === 'server'
+    var currentMode = S.getMode();
+    var modeLabel = currentMode === 'server'
       ? 'Server Node.js (data/db.json)'
-      : (S.isGitHubConfigured() ? 'GitHub Pages Sync (Máy A ↔ Máy B)' : 'Local Storage (Trình duyệt)');
+      : currentMode === 'supabase'
+        ? 'Supabase Cloud (Đồng bộ thời gian thực)'
+        : (S.isGitHubConfigured() ? 'GitHub Pages Sync (Máy A ↔ Máy B)' : 'Local Storage (Trình duyệt)');
 
     footer.innerHTML =
       '<div class="container">' +
