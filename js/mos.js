@@ -1,5 +1,5 @@
 (function (global) {
-  var QF = global.QF, S = QF.store, U = QF.utils, esc = U.escapeHtml;
+  var QF = global.QuizFlow, S = QF.store, U = QF.utils, esc = U.escapeHtml;
   var TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', txt: 'text/plain' };
 
   async function rpc(fn, params) {
