@@ -83,7 +83,7 @@
         '<div class="mos-section-head"><div><div class="mos-kicker">MOS RESOURCE CENTER</div><h2>' + (isDev ? 'Quản lý học liệu' : 'Kho tài liệu ôn thi') + '</h2><p>' + (isDev ? 'Tải lên, cập nhật và quản lý tài liệu dùng chung.' : 'Tìm kiếm, xem trước và tải tài liệu phục vụ quá trình ôn thi.') + '</p></div>' +
           '<button type="button" class="btn btn-secondary" data-act="refresh">↻ Làm mới</button></div>' +
         (isDev
-          ? '<section class="mos-upload-panel"><div class="mos-upload-icon">↑</div><div class="mos-upload-copy"><strong>Thêm tài liệu MOS mới</strong><span>Chọn nhiều tệp cùng lúc · Tối đa 10 MB mỗi tệp</span></div><label class="mos-file-picker"><input type="file" multiple accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.txt,.png,.jpg,.jpeg,.zip,.rar,.accdb"><span>Chọn tệp</span></label><button type="button" class="btn btn-dev" data-act="upload">Tải lên tài liệu</button></section>'
+          ? '<section class="mos-upload-panel"><div class="mos-upload-icon">↑</div><div class="mos-upload-copy"><strong>Thêm tài liệu MOS mới</strong><span>Chọn nhiều tệp cùng lúc · Tối đa 10 MB mỗi tệp</span><div class="mos-selected-files" data-selected>Chưa chọn tệp nào.</div></div><label class="mos-file-picker"><input type="file" multiple data-file-input accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.txt,.png,.jpg,.jpeg,.zip,.rar,.accdb"><span>Chọn tệp</span></label><button type="button" class="btn btn-dev" data-act="upload">Tải lên tài liệu</button></section>'
           : '<div class="mos-student-note"><span class="mos-note-icon">✦</span><span><strong>Lộ trình ôn tập MOS</strong> — Chọn tài liệu theo ứng dụng Office, xem trước nội dung rồi tải về để luyện tập.</span></div>') +
         '<div class="mos-toolbar"><div class="mos-search"><span>⌕</span><input type="search" data-search placeholder="Tìm tên tài liệu..." aria-label="Tìm tài liệu MOS"></div><div class="mos-file-count" data-count>Đang tải tài liệu...</div></div>' +
         '<div class="mos-file-grid" data-list><div class="mos-loading"><span class="mos-spinner"></span> Đang tải thư viện MOS...</div></div>' +
@@ -121,20 +121,57 @@
       try { allFiles = await rpc('qf_list_files'); renderFiles(); }
       catch (err) { list.innerHTML = '<div class="mos-empty"><strong>Không thể tải thư viện MOS</strong><p>' + esc(err.message) + '</p><button class="btn btn-secondary btn-sm" data-act="refresh">Thử lại</button></div>'; }
     }
+    var fileInput = box.querySelector('[data-file-input]');
+    var selectedBox = box.querySelector('[data-selected]');
+    function formatSize(bytes) {
+      return bytes < 1048576 ? (bytes / 1024).toFixed(0) + ' KB' : (bytes / 1048576).toFixed(2) + ' MB';
+    }
+    function showSelectedFiles() {
+      var files = Array.from(fileInput.files || []);
+      if (!files.length) {
+        selectedBox.textContent = 'Chưa chọn tệp nào.';
+        selectedBox.classList.remove('has-files');
+        return;
+      }
+      selectedBox.classList.add('has-files');
+      selectedBox.innerHTML = '<strong>' + files.length + ' tệp đã chọn</strong><ul>' +
+        files.map(function(f) { return '<li><span title="' + esc(f.name) + '">' + esc(f.name) + '</span><small>' + formatSize(f.size) + '</small></li>'; }).join('') +
+        '</ul>';
+    }
+    if (fileInput) fileInput.addEventListener('change', showSelectedFiles);
+
     async function upload(btn) {
-      var input = box.querySelector('input[type=file]');
-      if (!input.files.length) return fail(new Error('Bạn chưa chọn tài liệu.'));
-      btn.disabled = true; btn.textContent = 'Đang tải lên...';
+      var input = fileInput;
+      var files = Array.from(input.files || []);
+      if (!files.length) return fail(new Error('Bạn chưa chọn tài liệu. Hãy bấm “Chọn tệp” trước.'));
+      var oversized = files.find(function(f) { return f.size > 10485760; });
+      if (oversized) return fail(new Error(oversized.name + ' vượt quá giới hạn 10 MB.'));
+      btn.disabled = true;
+      var succeeded = 0;
       try {
-        for (var file of Array.from(input.files)) {
-          if (file.size > 10485760) throw new Error(file.name + ' vượt quá 10 MB.');
-          var data = await new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ok(r.result.split(',')[1]||'');}; r.onerror=no; r.readAsDataURL(file); });
+        for (var i = 0; i < files.length; i++) {
+          var file = files[i];
+          btn.textContent = 'Đang tải ' + (i + 1) + '/' + files.length + '...';
+          selectedBox.innerHTML = '<strong>Đang tải lên ' + (i + 1) + '/' + files.length + '</strong><span>' + esc(file.name) + '</span>';
+          var data = await new Promise(function(ok, no) {
+            var reader = new FileReader();
+            reader.onload = function() { ok(String(reader.result).split(',')[1] || ''); };
+            reader.onerror = function() { no(new Error('Không đọc được tệp ' + file.name + '.')); };
+            reader.readAsDataURL(file);
+          });
           await rpc('qf_save_file', { p_name:file.name, p_size:file.size, p_data:data });
-          QF.ui.toast('Đã tải lên ' + file.name, 'success');
+          succeeded++;
         }
+        QF.ui.toast('Đã tải lên thành công ' + succeeded + '/' + files.length + ' tệp.', 'success');
         input.value = '';
-      } catch(err) { fail(err); }
-      btn.disabled = false; btn.textContent = 'Tải lên tài liệu'; load();
+        showSelectedFiles();
+      } catch(err) {
+        fail(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tải lên tài liệu';
+        await load();
+      }
     }
     search.addEventListener('input', renderFiles);
     box.addEventListener('click', async function(ev) {
