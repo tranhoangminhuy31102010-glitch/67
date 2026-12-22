@@ -201,6 +201,7 @@
 
   function getTopbarTitle() {
     if (activeRoutePath === '/home') return 'Danh sách bài ôn tập';
+    if (activeRoutePath === '/mos' || activeRoutePath === '/dev/mos') return 'Tin học MOS';
     if (activeRoutePath === '/history') return 'Lịch sử làm bài';
     if (activeRoutePath === '/bookmarks') return 'Bài ôn tập đã lưu';
     if (activeRoutePath === '/guide') return 'Hướng dẫn sử dụng';
@@ -272,6 +273,10 @@
         '  <span class="sidebar-link-icon">' + U.icons.chart + '</span>' +
         '  <span class="sidebar-label">Thống kê & Học viên</span>' +
         '</a>' +
+        '<a href="#/dev/mos" class="sidebar-link dev-link ' + (isLinkActive('/dev/mos') ? 'active' : '') + '" title="Đăng file Tin học MOS">' +
+        '  <span class="sidebar-link-icon">' + U.icons.book + '</span>' +
+        '  <span class="sidebar-label">Đăng file Tin học MOS</span>' +
+        '</a>' +
         '<button type="button" id="sidebar-preview-user-btn" class="sidebar-link" title="Xem giao diện Học viên">' +
         '  <span class="sidebar-link-icon">' + U.icons.eye + '</span>' +
         '  <span class="sidebar-label">Xem như Học viên</span>' +
@@ -288,6 +293,10 @@
         '  <span class="sidebar-link-icon">' + U.icons.home + '</span>' +
         '  <span class="sidebar-label">Bài ôn tập</span>' +
         '  <span class="sidebar-badge">' + publishedCount + '</span>' +
+        '</a>' +
+        '<a href="#/mos" class="sidebar-link ' + (isLinkActive('/mos') ? 'active' : '') + '" title="Tin học MOS">' +
+        '  <span class="sidebar-link-icon">' + U.icons.book + '</span>' +
+        '  <span class="sidebar-label">Tin học MOS</span>' +
         '</a>' +
         '<a href="#/history" class="sidebar-link ' + (isLinkActive('/history') ? 'active' : '') + '" title="Lịch sử làm bài">' +
         '  <span class="sidebar-link-icon">' + U.icons.history + '</span>' +
@@ -688,6 +697,10 @@
       QF.userViews.renderBookmarksView(mainEl);
     } else if (seg[0] === 'guide') {
       QF.userViews.renderGuideView(mainEl);
+    } else if (seg[0] === 'mos') {
+      QF.mos.render(mainEl, false);
+    } else if (seg[0] === 'dev' && seg[1] === 'mos' && currentUser && currentUser.role === 'developer') {
+      QF.mos.render(mainEl, true);
     } else if (seg[0] === 'dev') {
       if (seg[1] === 'editor') {
         QF.devViews.renderQuizEditor(mainEl, seg[2] || null);
